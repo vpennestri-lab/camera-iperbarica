@@ -53,7 +53,7 @@
   ul.checklist li{margin-bottom:2px;}
   .chk-group{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:6px;}
   label.chk{display:flex; align-items:flex-start; gap:9px; padding:5px 0; font-size:.85rem; cursor:pointer; line-height:1.4;}
-  label.chk input{margin-top:3px; width:17px; height:17px; flex-shrink:0; accent-color:var(--ocean);}
+  label.chk input[type=checkbox], label.chk input[type=radio]{margin-top:3px; width:17px; height:17px; flex-shrink:0; accent-color:var(--ocean);}
   .calc-out{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:12px; font-size:.85rem;}
   .calc-out .big{font-size:1.15rem; font-weight:700; margin-bottom:4px;}
   .calc-out.sev-none{color:var(--sub);}
@@ -274,7 +274,7 @@
         <p class="note">Seleziona i segni/sintomi presenti e inserisci la COHb. Se non selezioni nessun sintomo il paziente è considerato asintomatico.</p>
         <div class="chk-group">
           <h3 class="sub-h" style="margin-top:0">Dati del paziente</h3>
-          <label class="chk" style="align-items:center">COHb (%)&nbsp;<input type="number" id="coHb" inputmode="decimal" min="0" max="100" step="0.1" placeholder="es. 18" class="num-in"></label>
+          <label class="fld">COHb (%) <input type="number" id="coHb" inputmode="decimal" min="0" max="100" step="0.1" placeholder="es. 18" class="f-in num-in"></label>
           <label class="chk"><input type="checkbox" id="coPreg"> Gravidanza (qualsiasi età gestazionale)</label>
           <label class="chk"><input type="checkbox" id="coInf"> Bambino di età &lt; 6 mesi</label>
           <label class="chk"><input type="checkbox" id="coChild"> Bambino di età &lt; 12 anni</label>
