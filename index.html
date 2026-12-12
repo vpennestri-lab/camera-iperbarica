@@ -64,6 +64,13 @@
   .reset-btn{margin-top:10px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; color:#1e2430; -webkit-text-fill-color:#1e2430; font-size:.85rem; font-weight:600; cursor:pointer;}
   .out-list{margin:6px 0 0; padding-left:18px; font-size:.82rem; color:#1e2430; line-height:1.5;}
   label.chk, .calc-out, ul.checklist, td{color:#1e2430;}
+  label.fld{display:flex; flex-direction:column; gap:4px; padding:6px 0; font-size:.85rem; color:#1e2430; font-weight:600;}
+  .f-in{font:inherit; font-size:16px; font-weight:400; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:#1e2430; -webkit-text-fill-color:#1e2430; max-width:100%;}
+  select.f-in{-webkit-appearance:menulist;}
+  textarea.f-in{resize:vertical;}
+  .btn-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .btn-row .reset-btn{min-height:44px;}
+  .card a{color:var(--ocean);}
   footer{max-width:900px; margin:0 auto; padding:6px 14px 30px; font-size:.72rem; color:var(--sub); line-height:1.6;}
   footer strong{color:var(--ink);}
   @media print{
@@ -150,6 +157,69 @@
   <!-- ==================== ESAME CLINICO — CO ==================== -->
   <section id="esame-co" class="section">
 
+    <div class="card open" id="callCard">
+      <div class="card-head"><h2>Scheda prima chiamata — da seguire al telefono</h2><span class="chevron">▾</span></div>
+      <div class="card-body"><div class="card-body-inner">
+        <p class="note">Traccia per la prima telefonata dal Pronto Soccorso/118 al centro iperbarico: ricostruisce la dinamica, stima la probabilità di intossicazione vera e porta all'indicazione. Le risposte restano solo su questo dispositivo e si azzerano chiudendo la pagina.</p>
+
+        <div class="chk-group">
+          <h3 class="sub-h" style="margin-top:0">1 · Dinamica dell'esposizione</h3>
+          <label class="fld">Fonte sospetta
+            <select id="cFonte" class="f-in">
+              <option value="">— seleziona —</option>
+              <option>Caldaia / scaldabagno a gas</option>
+              <option>Stufa, braciere, camino</option>
+              <option>Incendio / inalazione di fumi</option>
+              <option>Gas di scarico (veicolo, generatore, motopompa)</option>
+              <option>Forno o fornelli usati per riscaldare</option>
+              <option>Sverniciatori con cloruro di metilene (CO endogeno)</option>
+              <option>Altro</option>
+              <option>Nessuna fonte identificata</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" id="cChiuso" class="call-in"> Ambiente chiuso o poco ventilato</label>
+          <label class="fld">Durata dell'esposizione
+            <select id="cDurata" class="f-in">
+              <option value="">— seleziona —</option>
+              <option>&lt; 1 ora</option><option>1–6 ore</option><option>&gt; 6 ore / notte intera</option><option>Non nota</option>
+            </select>
+          </label>
+          <label class="fld">Ore trascorse dalla fine dell'esposizione <input type="number" id="cOre" class="f-in num-in" inputmode="decimal" min="0" step="0.5" placeholder="es. 2"></label>
+          <label class="fld">Persone coinvolte (totale) <input type="number" id="cNum" class="f-in num-in" inputmode="numeric" min="1" step="1" placeholder="es. 3"></label>
+          <label class="chk"><input type="checkbox" id="cIncendio" class="call-in"> Incendio con fumi: sospettare anche intossicazione da cianuro (lattati molto elevati)</label>
+        </div>
+
+        <div class="chk-group">
+          <h3 class="sub-h" style="margin-top:0">2 · Probabilità di intossicazione vera</h3>
+          <label class="chk"><input type="checkbox" id="cC" class="call-in"> <span><b>C</b>onviventi: altre persone o animali nello stesso ambiente hanno sintomi</span></label>
+          <label class="chk"><input type="checkbox" id="cO" class="call-in"> <span><b>O</b>utdoors: i sintomi migliorano fuori dall'edificio</span></label>
+          <label class="chk"><input type="checkbox" id="cM" class="call-in"> <span><b>M</b>anutenzione: apparecchi a combustione senza manutenzione regolare, installati da poco, canna fumaria ostruita, fuliggine o condensa</span></label>
+          <label class="chk"><input type="checkbox" id="cA" class="call-in"> <span><b>A</b>llarme: rilevatore di CO suonato, o CO ambientale misurato da VVF/118</span></label>
+          <label class="chk"><input type="checkbox" id="cVent" class="call-in"> Ventilazione cambiata di recente (nuovi infissi, prese d'aria chiuse)</label>
+          <label class="chk"><input type="checkbox" id="cLavoro" class="call-in"> Esposizione lavorativa a fumi o gas di scarico</label>
+          <label class="fld">COHb misurata (%) <input type="number" id="cHb" class="f-in num-in" inputmode="decimal" min="0" max="100" step="0.1" placeholder="es. 18"></label>
+          <label class="chk"><input type="checkbox" id="cFuma" class="call-in"> Fumatore</label>
+          <label class="chk"><input type="checkbox" id="cO2" class="call-in"> Prelievo eseguito dopo l'inizio dell'O₂ (o molte ore dopo la fine dell'esposizione)</label>
+          <div id="cProb" class="calc-out sev-none">Compila la dinamica e le domande COMA.</div>
+          <p class="note">Emivita della COHb: circa 4–6 ore in aria ambiente, circa 60–90 minuti in O₂ 100% normobarico, circa 20–30 minuti in OTI. Una COHb bassa dopo ore di ossigeno non esclude un'esposizione importante.</p>
+          <p class="note warn">Stima qualitativa a supporto del colloquio, non uno score validato. Il COMA (Public Health England) serve a far nascere il sospetto: in uno studio su 4.175 pazienti di Pronto Soccorso ha individuato 11 dei 21 pazienti con COHb elevata (Jarman et al., J Public Health 2023).</p>
+        </div>
+
+        <div class="chk-group">
+          <h3 class="sub-h" style="margin-top:0">3 · Indicazione al trattamento</h3>
+          <p class="note" style="margin-top:0">Chiedi i sintomi e i dati del paziente e compilali nella <a href="#coEval" id="cGoEval"><b>Valutazione guidata</b></a> più sotto (gradi 1–4, gravidanza, età, pregressa ischemia). L'esito compare anche qui.</p>
+          <div id="cIndic" class="calc-out sev-none">Nessun sintomo o dato inserito nella valutazione guidata.</div>
+          <label class="fld">Note libere <textarea id="cNote" class="f-in" rows="2" placeholder="es. ora inizio O₂, terapia in corso, trasporto"></textarea></label>
+          <div class="btn-row">
+            <button type="button" id="cCopy" class="reset-btn">Copia riepilogo</button>
+            <button type="button" id="cReset" class="reset-btn">Azzera scheda</button>
+            <span id="cCopied" class="note" style="margin:0"></span>
+          </div>
+        </div>
+        <p class="source">Fonti: Public Health England, Diagnosing poisoning: carbon monoxide (2015), domande COMA; Jarman H et al., J Public Health 2023;45(3):553; Linee guida SIMSI/SIAARTI/ANCIP 2007 per i criteri di indicazione.</p>
+      </div></div>
+    </div>
+
     <div class="card open">
       <div class="card-head"><h2>Indicazioni alla OTI nell'intossicazione da CO</h2><span class="chevron">▾</span></div>
       <div class="card-body"><div class="card-body-inner">
@@ -198,7 +268,7 @@
       </div></div>
     </div>
 
-    <div class="card open">
+    <div class="card open" id="coEval">
       <div class="card-head"><h2>Valutazione guidata del paziente intossicato da CO</h2><span class="chevron">▾</span></div>
       <div class="card-body"><div class="card-body-inner">
         <p class="note">Seleziona i segni/sintomi presenti e inserisci la COHb. Se non selezioni nessun sintomo il paziente è considerato asintomatico.</p>
@@ -794,6 +864,77 @@ document.getElementById('coReset').addEventListener('click', function(){
   document.getElementById('coHb').value = '';
   computeCO();
 });
+
+// ---------- Scheda prima chiamata CO ----------
+{
+  var cIds = ['cFonte','cChiuso','cDurata','cOre','cNum','cIncendio','cC','cO','cM','cA','cVent','cLavoro','cHb','cFuma','cO2','cNote'];
+  var el = function(id){ return document.getElementById(id); };
+  var cProb = el('cProb'), cIndic = el('cIndic');
+  var probTxt = '';
+  function callProb(){
+    var fonte = el('cFonte').value;
+    var hb = parseFloat(el('cHb').value.replace(',', '.'));
+    var hasFonte = fonte !== '' && fonte !== 'Nessuna fonte identificata';
+    var anyInput = cIds.some(function(id){ var e = el(id); return e.type === 'checkbox' ? e.checked : e.value !== ''; });
+    if(!anyInput){ cProb.className = 'calc-out sev-none'; cProb.innerHTML = 'Compila la dinamica e le domande COMA.'; probTxt = ''; return; }
+    var cut = el('cFuma').checked ? 10 : 5;
+    var hbHigh = !isNaN(hb) && hb > cut;
+    var pts = 0, why = [];
+    if(hasFonte){ pts += el('cChiuso').checked ? 2 : 1; why.push('fonte di combustione' + (el('cChiuso').checked ? ' in ambiente chiuso' : '')); }
+    if(el('cC').checked){ pts += 2; why.push('altri coinvolti sintomatici'); }
+    if(el('cA').checked){ pts += 2; why.push('rilevatore/misura ambientale positiva'); }
+    if(el('cO').checked){ pts += 1; why.push('miglioramento all\'aperto'); }
+    if(el('cM').checked || el('cVent').checked){ pts += 1; why.push('apparecchi o ventilazione a rischio'); }
+    if(el('cLavoro').checked){ pts += 1; why.push('esposizione lavorativa'); }
+    if(el('cIncendio').checked && !hasFonte){ pts += 2; why.push('incendio con fumi'); }
+    var level, title;
+    if(hbHigh && (hasFonte || el('cIncendio').checked)){ level = 'severa'; title = 'Intossicazione CONFERMATA'; why.unshift('COHb ' + hb + '% &gt; ' + cut + '%' + (el('cFuma').checked ? ' (fumatore)' : '')); }
+    else if(hbHigh){ level = 'severa'; title = 'Probabilità ALTA'; why.unshift('COHb ' + hb + '% &gt; ' + cut + '%: cerca la fonte'); }
+    else if(pts >= 4){ level = 'severa'; title = 'Probabilità ALTA'; }
+    else if(pts >= 2){ level = 'moderata'; title = 'Probabilità INTERMEDIA'; }
+    else { level = 'lieve'; title = 'Probabilità BASSA'; }
+    var html = '<div class="big">' + title + '</div>';
+    if(why.length) html += '<ul class="out-list">' + why.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul>';
+    if(!isNaN(hb) && !hbHigh && el('cO2').checked) html += '<p class="note warn">COHb non elevata ma prelievo dopo O₂ o a distanza: non esclude l\'intossicazione, decidono dinamica e sintomi.</p>';
+    if(el('cIncendio').checked) html += '<p class="note warn">Incendio: valutare cianuro (lattati &gt; 8 mmol/L) e idrossocobalamina.</p>';
+    if(level === 'lieve' && !hasFonte) html += '<p class="note">Elementi scarsi per un\'esposizione a CO: considerare diagnosi alternative (gastroenterite, cefalea primaria, sindromi virali).</p>';
+    cProb.className = 'calc-out sev-' + level;
+    cProb.innerHTML = html;
+    probTxt = cProb.innerText;
+  }
+  function mirror(){
+    cIndic.className = coOut.className;
+    cIndic.innerHTML = coOut.innerHTML;
+  }
+  el('cHb').addEventListener('input', function(){ el('coHb').value = el('cHb').value; computeCO(); });
+  el('coHb').addEventListener('input', function(){ el('cHb').value = el('coHb').value; callProb(); });
+  cIds.forEach(function(id){ el(id).addEventListener('input', callProb); el(id).addEventListener('change', callProb); });
+  new MutationObserver(mirror).observe(coOut, {childList:true, subtree:true, attributes:true});
+  el('cGoEval').addEventListener('click', function(e){ e.preventDefault(); el('coEval').scrollIntoView({behavior:'smooth', block:'start'}); });
+  el('cReset').addEventListener('click', function(){
+    cIds.forEach(function(id){ var e = el(id); if(e.type === 'checkbox') e.checked = false; else e.value = ''; });
+    el('coReset').click(); callProb(); el('cCopied').textContent = '';
+  });
+  el('cCopy').addEventListener('click', function(){
+    var v = function(id){ return el(id).value || '—'; }, yn = function(id){ return el(id).checked ? 'sì' : 'no'; };
+    var t = 'PRIMA CHIAMATA CENTRO IPERBARICO — intossicazione da CO\n' +
+      'Fonte: ' + v('cFonte') + ' | Ambiente chiuso: ' + yn('cChiuso') + ' | Incendio/fumi: ' + yn('cIncendio') + '\n' +
+      'Durata: ' + v('cDurata') + ' | Ore dalla fine: ' + v('cOre') + ' | Coinvolti: ' + v('cNum') + '\n' +
+      'COMA — Conviventi sintomatici: ' + yn('cC') + ', Meglio all\'aperto: ' + yn('cO') + ', Manutenzione a rischio: ' + yn('cM') + ', Allarme/misura: ' + yn('cA') + '\n' +
+      'COHb: ' + v('cHb') + '% | Fumatore: ' + yn('cFuma') + ' | Prelievo dopo O₂: ' + yn('cO2') + '\n' +
+      'Probabilità: ' + (probTxt ? probTxt.replace(/\n+/g, ' · ') : '—') + '\n' +
+      'Indicazione: ' + coOut.innerText.replace(/\n+/g, ' · ') + '\n' +
+      'Note: ' + v('cNote');
+    var done = function(){ el('cCopied').textContent = 'Copiato'; }, fail = function(){ el('cCopied').textContent = 'Copia non riuscita'; };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, fail); }
+    else {
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? done() : fail(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+  mirror();
+}
 
 // ---------- DCS / AGE severity checklist ----------
 var dcsOut = document.getElementById('dcsOut');
