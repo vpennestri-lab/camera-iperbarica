@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Iperbarica">
 <style>
-  :root{
+  :root{ color-scheme:light;
     --ocean:#0c5c8a; --ocean-light:#e5f1f8;
     --coral:#b3541e; --coral-light:#fbeee1;
     --ink:#1e2430; --sub:#5b6472; --line:#e2e6ec; --bg:#f6f7f9; --card:#ffffff;
@@ -60,6 +60,10 @@
   .calc-out.sev-lieve{border-color:#a7d8cd;} .calc-out.sev-lieve .big{color:var(--ok);}
   .calc-out.sev-moderata{border-color:#f0d199;} .calc-out.sev-moderata .big{color:var(--warn);}
   .calc-out.sev-severa{border-color:#f3b3ac;} .calc-out.sev-severa .big{color:#b91c1c;}
+  .num-in{width:90px; padding:6px 8px; font-size:16px; border:1px solid var(--line); border-radius:8px; color:#1e2430; background:#fff; -webkit-text-fill-color:#1e2430;}
+  .reset-btn{margin-top:10px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; color:#1e2430; -webkit-text-fill-color:#1e2430; font-size:.85rem; font-weight:600; cursor:pointer;}
+  .out-list{margin:6px 0 0; padding-left:18px; font-size:.82rem; color:#1e2430; line-height:1.5;}
+  label.chk, .calc-out, ul.checklist, td{color:#1e2430;}
   footer{max-width:900px; margin:0 auto; padding:6px 14px 30px; font-size:.72rem; color:var(--sub); line-height:1.6;}
   footer strong{color:var(--ink);}
   @media print{
@@ -97,7 +101,7 @@
         <table>
           <thead><tr><th>Condizione</th><th>Perché è urgente</th></tr></thead>
           <tbody>
-            <tr><td><span class="drug">Intossicazione acuta da monossido di carbonio</span> (con criteri di gravità)</td><td>Il beneficio è massimo quanto più precoce è il trattamento; riduce mortalità e sequele neurocognitive tardive</td></tr>
+            <tr><td><span class="drug">Intossicazione acuta da monossido di carbonio</span> (criteri e stadiazione 1–4 nella scheda <b>Esame obiettivo CO</b>)</td><td>Il beneficio è massimo quanto più precoce è il trattamento; riduce mortalità e sequele neurocognitive tardive</td></tr>
             <tr><td><span class="drug">Malattia da decompressione</span> (MDD tipo I e II)</td><td>Recompressione precoce accelera la risoluzione delle bolle di azoto; ritardo &gt;12h riduce il successo dal 75% al 57%</td></tr>
             <tr><td><span class="drug">Embolia gassosa arteriosa</span> (AGE)</td><td>Emergenza tempo-dipendente: bolle d'aria in circolo arterioso, spesso post-risalita rapida o barotrauma polmonare</td></tr>
             <tr><td><span class="drug">Gangrena gassosa</span> / infezioni necrotizzanti dei tessuti molli da anaerobi produttori di gas</td><td>L'OTI inibisce la produzione di tossine clostridiali ed è adiuvante al debridement chirurgico</td></tr>
@@ -147,42 +151,102 @@
   <section id="esame-co" class="section">
 
     <div class="card open">
-      <div class="card-head"><h2>Intossicazione da monossido di carbonio — checklist interattiva</h2><span class="chevron">▾</span></div>
+      <div class="card-head"><h2>Indicazioni alla OTI nell'intossicazione da CO</h2><span class="chevron">▾</span></div>
       <div class="card-body"><div class="card-body-inner">
-        <p class="note">Seleziona tutti i segni/sintomi presenti nel paziente. La gravità stimata e la relativa indicazione terapeutica si aggiornano automaticamente.</p>
+        <h3 class="sub-h">Pazienti sintomatici — indicazione all'ossigeno iperbarico</h3>
+        <ul class="checklist">
+          <li>Paziente in <b>coma</b></li>
+          <li>Paziente con <b>momentanea perdita di coscienza</b></li>
+          <li>Paziente con <b>sintomi neuropsichiatrici</b> (cefalea associata a nausea e/o vomito e/o vertigini e/o modificazioni caratteriali, ecc.)</li>
+          <li>Paziente con <b>acidosi metabolica scompensata</b></li>
+          <li>Paziente con <b>dolore toracico e segni ECG di ischemia miocardica</b></li>
+          <li><b>Aritmie</b></li>
+          <li>Paziente in <b>gravidanza</b></li>
+          <li><b>Bambini di età &lt; 6 mesi</b>, per la presenza di HbF</li>
+        </ul>
+        <p class="note warn">N.B. In caso di esposizione ad ambienti con presumibile alta percentuale di CO e fumi, la presenza di <b>cefalea associata ad un altro o più sintomi neuropsichiatrici</b> è indicativa per la terapia con ossigeno iperbarico in urgenza, <b>anche con COHb &lt; 25%</b>.</p>
+        <h3 class="sub-h">Pazienti asintomatici — indicazione in base alla COHb</h3>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Paziente asintomatico</th><th>Soglia COHb</th></tr></thead>
+          <tbody>
+            <tr><td>Adulto</td><td class="num"><b>&gt; 25%</b></td></tr>
+            <tr><td>Bambino di età &lt; 12 anni</td><td class="num"><b>&gt; 10%</b></td></tr>
+            <tr><td>Pregressa ischemia miocardica</td><td class="num"><b>&gt; 15%</b></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card open">
+      <div class="card-head"><h2>Stadiazione di gravità e criteri di trattamento</h2><span class="chevron">▾</span></div>
+      <div class="card-body"><div class="card-body-inner">
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Grado</th><th>Quadro clinico</th><th>Trattamento iperbarico</th></tr></thead>
+          <tbody>
+            <tr><td class="num"><b>1</b></td><td>Paziente asintomatico o con sola cefalea</td><td>Trattare se <b>COHb &gt; 25%</b>. Gravidanza: trattare <b>sempre</b>. Sola cefalea con COHb &lt; 25%: nessuna indicazione specifica, valutare il singolo caso</td></tr>
+            <tr><td class="num"><b>2</b></td><td>Cefalea, vertigini, nausea, vomito</td><td>Nessuna indicazione specifica: valutare il singolo caso, eventualmente previa consulenza con un responsabile di centro iperbarico</td></tr>
+            <tr><td class="num"><b>3</b></td><td>Confusione mentale, lentezza di ideazione, visione offuscata, debolezza, atassia, anomalie comportamentali, respiro superficiale, dispnea, tachipnea, tachicardia</td><td><b>Trattare sempre</b></td></tr>
+            <tr><td class="num"><b>4</b></td><td>Sopore, ottundimento del sensorio, pregressa perdita di coscienza, stato di coma, convulsioni, sincope, disorientamento, alterazioni alla TAC encefalica o alla RMN, ipotensione, dolore toracico, palpitazioni, aritmie, segni di ischemia all'ECG, edema polmonare, acidosi metabolica scompensata, rabdomiolisi, flittene</td><td><b>Trattare sempre</b></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="source">Fonte: criteri di inclusione e stadiazione di gravità dal materiale didattico del centro iperbarico (slide "Terapia").</p>
+      </div></div>
+    </div>
+
+    <div class="card open">
+      <div class="card-head"><h2>Valutazione guidata del paziente intossicato da CO</h2><span class="chevron">▾</span></div>
+      <div class="card-body"><div class="card-body-inner">
+        <p class="note">Seleziona i segni/sintomi presenti e inserisci la COHb. Se non selezioni nessun sintomo il paziente è considerato asintomatico.</p>
         <div class="chk-group">
-          <h3 class="sub-h" style="margin-top:0">Lievi</h3>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="lieve"> Cefalea</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="lieve"> Nausea</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="lieve"> Vertigini</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="lieve"> Astenia</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="lieve"> Lieve confusione</label>
+          <h3 class="sub-h" style="margin-top:0">Dati del paziente</h3>
+          <label class="chk" style="align-items:center">COHb (%)&nbsp;<input type="number" id="coHb" inputmode="decimal" min="0" max="100" step="0.1" placeholder="es. 18" class="num-in"></label>
+          <label class="chk"><input type="checkbox" id="coPreg"> Gravidanza (qualsiasi età gestazionale)</label>
+          <label class="chk"><input type="checkbox" id="coInf"> Bambino di età &lt; 6 mesi</label>
+          <label class="chk"><input type="checkbox" id="coChild"> Bambino di età &lt; 12 anni</label>
+          <label class="chk"><input type="checkbox" id="coIsch"> Pregressa ischemia miocardica</label>
+          <label class="chk"><input type="checkbox" id="coFumes"> Esposizione ad ambiente con presumibile alta percentuale di CO e fumi (es. incendio)</label>
         </div>
         <div class="chk-group">
-          <h3 class="sub-h" style="margin-top:0">Moderati</h3>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="moderata"> Cefalea intensa</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="moderata"> Vomito</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="moderata"> Tachicardia</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="moderata"> Tachipnea</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="moderata"> Alterazione dello stato mentale</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="moderata"> Dolore toracico non ischemico</label>
+          <h3 class="sub-h" style="margin-top:0">Grado 1–2</h3>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="1" id="coHead"> Cefalea</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="2" data-np="1"> Vertigini</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="2" data-np="1"> Nausea</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="2" data-np="1"> Vomito</label>
         </div>
         <div class="chk-group">
-          <h3 class="sub-h" style="margin-top:0">Severi — criteri per OTI urgente</h3>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa" id="coLOC"> Perdita di coscienza (anche transitoria)</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Deficit neurologico focale</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Convulsioni</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Ischemia cardiaca (ECG con aritmie/alterazioni ST, troponina)</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Lattati elevati</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Acidosi metabolica severa</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Instabilità emodinamica</label>
-          <label class="chk"><input type="checkbox" class="co-chk" data-sev="severa"> Gravidanza (qualsiasi età gestazionale)</label>
+          <h3 class="sub-h" style="margin-top:0">Grado 3</h3>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3" data-np="1"> Confusione mentale / lentezza di ideazione</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3" data-np="1"> Visione offuscata</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3" data-np="1"> Debolezza</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3" data-np="1"> Atassia</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3" data-np="1"> Anomalie comportamentali / modificazioni caratteriali</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3"> Respiro superficiale, dispnea, tachipnea</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="3"> Tachicardia</label>
         </div>
-        <div id="coOut" class="calc-out sev-none">Seleziona almeno un segno/sintomo per vedere la valutazione.</div>
+        <div class="chk-group">
+          <h3 class="sub-h" style="margin-top:0">Grado 4</h3>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4" data-loc="1"> Stato di coma</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4" data-loc="1"> Pregressa / momentanea perdita di coscienza, sincope</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Sopore, ottundimento del sensorio, disorientamento</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Convulsioni</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Alterazioni alla TAC encefalica o alla RMN</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Ipotensione</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4" data-card="1"> Dolore toracico / segni di ischemia all'ECG</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Palpitazioni, aritmie</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Edema polmonare</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Acidosi metabolica scompensata</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Rabdomiolisi</label>
+          <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Flittene</label>
+        </div>
+        <div id="coOut" class="calc-out sev-none">Inserisci la COHb o seleziona i sintomi per vedere la valutazione.</div>
+        <button type="button" id="coReset" class="reset-btn">Azzera</button>
         <p class="note"><b>Triade diagnostica</b> (certezza dell'intossicazione): fonte di esposizione + sintomi compatibili + COHb elevata (&gt;5% nei non fumatori, &gt;10% nei fumatori).</p>
-        <p class="note warn">La COHb da sola <b>non</b> predice la gravità clinica: sono <b>lattati, sintomi neurologici e cardiaci</b> (ECG, troponina) a guidare l'urgenza del trattamento, indipendentemente dal valore di COHb.</p>
+        <p class="note warn">La COHb da sola <b>non</b> predice la gravità clinica: nel paziente sintomatico sono i <b>sintomi neurologici e cardiaci</b> e l'acidosi a guidare l'indicazione, anche con COHb bassa.</p>
         <p class="note warn">In presenza di <b>sopraslivellamento ST</b>: passaggio in emodinamica obbligatorio anche con COHb elevato, per riaprire la coronaria e massimizzare la terapia — l'intossicazione da CO non sostituisce la gestione della sindrome coronarica acuta concomitante.</p>
-        <p class="note warn">Trattare <b>tutte</b> le donne in gravidanza, a qualsiasi età gestazionale: il feto accumula e concentra nel tempo il CO materno.</p>
         <p class="note">Nell'anamnesi: fonte di esposizione, durata, coesposizione ad incendio (sospettare anche intossicazione da cianuro), altre vittime nello stesso ambiente, stato di gravidanza.</p>
       </div></div>
     </div>
@@ -650,41 +714,76 @@ document.querySelectorAll('.card-head').forEach(function(head){
   });
 });
 
-// ---------- CO poisoning severity checklist ----------
+// ---------- CO poisoning: indicazioni e stadiazione 1-4 ----------
 var coOut = document.getElementById('coOut');
-var coLOC = document.getElementById('coLOC');
+function coVal(id){ return document.getElementById(id).checked; }
 function computeCO(){
   var checked = Array.from(document.querySelectorAll('.co-chk:checked'));
-  if(checked.length === 0){
+  var raw = document.getElementById('coHb').value.replace(',', '.');
+  var hb = raw === '' ? null : parseFloat(raw);
+  if(hb !== null && isNaN(hb)) hb = null;
+  var preg = coVal('coPreg'), inf = coVal('coInf'), child = coVal('coChild') || inf, isch = coVal('coIsch'), fumes = coVal('coFumes');
+  if(checked.length === 0 && hb === null && !preg && !inf){
     coOut.className = 'calc-out sev-none';
-    coOut.innerHTML = 'Seleziona almeno un segno/sintomo per vedere la valutazione.';
+    coOut.innerHTML = 'Inserisci la COHb o seleziona i sintomi per vedere la valutazione.';
     return;
   }
-  var sevs = checked.map(function(c){ return c.dataset.sev; });
-  var level, html;
-  if(sevs.indexOf('severa') !== -1){
-    level = 'severa';
-    if(coLOC.checked){
-      html = '<div class="big">Intossicazione SEVERA — perdita di coscienza</div>' +
-        '<p class="note" style="margin-top:4px">OTI <b>indicata con urgenza</b>. Protocollo di riferimento: Tabella "Vezzani" (compressione a tempo variabile fino a 18m, 20 min a 18m/2,8 ATA, decompressione a 15m/2,5 ATA in 3 min, 60 min a 15m, decompressione finale ~15 min, senza pause in aria). Attivare consulenza iperbarica urgente.</p>';
-    } else {
-      html = '<div class="big">Intossicazione SEVERA</div>' +
-        '<p class="note" style="margin-top:4px">OTI <b>indicata con urgenza</b>. Protocollo di riferimento: tabella standard (compressione + 60 min a 15m/2,5 ATA + decompressione in 15 min, senza pause in aria). Attivare consulenza iperbarica urgente.</p>';
+  var grade = 0;
+  checked.forEach(function(c){ grade = Math.max(grade, parseInt(c.dataset.g, 10)); });
+  var head = coVal('coHead');
+  var np = checked.some(function(c){ return c.dataset.np === '1'; });
+  var loc = checked.some(function(c){ return c.dataset.loc === '1'; });
+  var card = checked.some(function(c){ return c.dataset.card === '1'; });
+  var gradeTxt = ['Asintomatico (grado 1)','Grado 1 — sola cefalea','Grado 2','Grado 3','Grado 4'][grade];
+
+  var treat = [], evalCase = [], missing = false;
+  if(grade >= 3) treat.push('gradi 3–4: devono essere sempre trattati');
+  if(preg) treat.push('gravidanza: trattare comunque, indipendentemente dalla COHb');
+  if(inf) treat.push('bambino &lt; 6 mesi (presenza di HbF)');
+  if(grade <= 2 && head && np && fumes) treat.push('cefalea + altro sintomo neuropsichiatrico dopo esposizione a fumi/alta concentrazione di CO: indicazione urgente anche con COHb &lt; 25%');
+  if(grade <= 2){
+    if(hb === null){ missing = true; }
+    else {
+      var sfx = grade === 0 ? '' : ' (soglia per asintomatici, valida a maggior ragione nel sintomatico)';
+      if(hb > 25) treat.push('COHb ' + hb + '% &gt; 25%');
+      if(child && hb > 10 && hb <= 25) treat.push('bambino &lt; 12 anni con COHb ' + hb + '% &gt; 10%' + sfx);
+      if(isch && hb > 15 && hb <= 25) treat.push('pregressa ischemia miocardica con COHb ' + hb + '% &gt; 15%' + sfx);
     }
-    html += '<p class="note warn">Verificare ECG per sopraslivellamento ST: se presente, passaggio in emodinamica obbligatorio anche con OTI in corso/programmata.</p>';
-  } else if(sevs.indexOf('moderata') !== -1){
+    if(grade === 2) evalCase.push('grado 2: nessuna indicazione specifica, valutare il singolo caso, eventualmente previa consulenza con un responsabile di centro iperbarico');
+    if(grade === 1 && hb !== null && hb <= 25) evalCase.push('grado 1 con sola cefalea e COHb &lt; 25%: nessuna indicazione specifica, valutare il singolo caso');
+    if(grade === 2 && head && np && !fumes) evalCase.push('cefalea associata ad altri sintomi neuropsichiatrici rientra tra le indicazioni: se l\'esposizione è avvenuta in ambiente con fumi o alta concentrazione di CO, l\'indicazione è urgente anche con COHb &lt; 25%');
+  }
+
+  var level, html;
+  function list(a){ return '<ul class="out-list">' + a.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  if(treat.length){
+    level = 'severa';
+    html = '<div class="big">' + gradeTxt + ' — OTI INDICATA</div>' + list(treat);
+    if(loc){
+      html += '<p class="note">Protocollo di riferimento: Tabella "Vezzani" (compressione a tempo variabile fino a 18m, 20 min a 18m/2,8 ATA, decompressione a 15m/2,5 ATA in 3 min, 60 min a 15m, decompressione finale ~15 min, senza pause in aria). Attivare consulenza iperbarica urgente.</p>';
+    } else {
+      html += '<p class="note">Protocollo di riferimento: tabella standard (compressione + 60 min a 15m/2,5 ATA + decompressione in 15 min, senza pause in aria). Attivare consulenza iperbarica.</p>';
+    }
+    if(card) html += '<p class="note warn">Verificare ECG per sopraslivellamento ST: se presente, passaggio in emodinamica obbligatorio anche con OTI in corso/programmata.</p>';
+  } else if(missing){
     level = 'moderata';
-    html = '<div class="big">Intossicazione MODERATA</div>' +
-      '<p class="note" style="margin-top:4px">Valutare OTI se disponibile in tempi rapidi (tabella standard: compressione + 60 min a 15m/2,5 ATA + decompressione in 15 min); come minimo ossigeno normobarico ad alto flusso (FiO₂ 100%) e rivalutazione clinica seriata. Consulto iperbarico consigliato, soprattutto se il quadro non migliora rapidamente con O₂ normobarico.</p>';
+    html = '<div class="big">' + gradeTxt + ' — inserisci la COHb</div><p class="note">Per i gradi 1–2 l\'indicazione dipende dal valore di COHb (&gt;25%; &gt;10% nei bambini &lt;12 anni; &gt;15% con pregressa ischemia miocardica).</p>' + (evalCase.length ? list(evalCase) : '');
+  } else if(evalCase.length){
+    level = 'moderata';
+    html = '<div class="big">' + gradeTxt + ' — valutare caso per caso</div>' + list(evalCase) + '<p class="note">Nel frattempo ossigeno normobarico ad alto flusso (FiO₂ 100%) e rivalutazione clinica seriata.</p>';
   } else {
     level = 'lieve';
-    html = '<div class="big">Intossicazione LIEVE</div>' +
-      '<p class="note" style="margin-top:4px">OTI generalmente non necessaria. Ossigeno normobarico ad alto flusso e osservazione clinica. Richiedere comunque consulto iperbarico in caso di persistenza dei sintomi, dubbio clinico, o comparsa di nuovi segni.</p>';
+    html = '<div class="big">' + gradeTxt + ' — OTI non indicata</div><p class="note">COHb sotto le soglie per il paziente asintomatico. Ossigeno normobarico ad alto flusso e osservazione; rivalutare se compaiono sintomi.</p>';
   }
   coOut.className = 'calc-out sev-' + level;
   coOut.innerHTML = html;
 }
-document.querySelectorAll('.co-chk').forEach(function(c){ c.addEventListener('change', computeCO); });
+document.querySelectorAll('#esame-co input').forEach(function(c){ c.addEventListener('input', computeCO); c.addEventListener('change', computeCO); });
+document.getElementById('coReset').addEventListener('click', function(){
+  document.querySelectorAll('#esame-co input[type=checkbox]').forEach(function(c){ c.checked = false; });
+  document.getElementById('coHb').value = '';
+  computeCO();
+});
 
 // ---------- DCS / AGE severity checklist ----------
 var dcsOut = document.getElementById('dcsOut');
