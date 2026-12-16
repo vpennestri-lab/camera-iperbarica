@@ -73,10 +73,46 @@
   .card a{color:var(--ocean);}
   footer{max-width:900px; margin:0 auto; padding:6px 14px 30px; font-size:.72rem; color:var(--sub); line-height:1.6;}
   footer strong{color:var(--ink);}
+  .print-btn{min-height:44px; padding:8px 14px; border-radius:8px; border:1px solid var(--ocean); background:var(--ocean); color:#fff; -webkit-text-fill-color:#fff; font-size:.85rem; font-weight:600; cursor:pointer; -webkit-appearance:none; appearance:none;}
+  .print-btn:active{background:#073a56;}
+  .print-row{margin-top:12px;}
+  .print-head, .print-val{display:none;}
   @media print{
-    header{position:static;}
-    .card-body{max-height:none !important;}
+    @page{margin:12mm;}
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    html, body{background:#fff !important; color:#000;}
+    header, footer, button, .btn-row, .print-row, .chevron, #cCopied{display:none !important;}
+    main{max-width:none; padding:0;}
+    .card-body{max-height:none !important; overflow:visible;}
     .card{page-break-inside:avoid;}
+    .card.print-target, .card.print-target .card-body{page-break-inside:auto; break-inside:auto;}
+    .card-head{cursor:default; padding:6px 10px;}
+    .card-body-inner{padding:0 10px 10px;}
+    .calc-out, table, label.chk, label.fld{page-break-inside:avoid; break-inside:avoid;}
+    .chk-group{padding:6px 10px; margin-top:6px;}
+    h3.sub-h{margin:8px 0 4px; page-break-after:avoid; break-after:avoid;}
+    label.chk{display:block; padding:2px 0 2px 1.5em; text-indent:-1.5em; font-size:9.5pt; line-height:1.3;}
+    label.fld{flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; padding:3px 0; font-size:9.5pt;}
+    .note{font-size:8.5pt; line-height:1.4;}
+    .calc-out{margin-top:8px; padding:8px 10px; font-size:9.5pt;}
+    body.printing .section{display:none !important;}
+    body.printing .section.print-sec{display:block !important;}
+    body.printing .card{display:none;}
+    body.printing .card.print-target{display:block; box-shadow:none;}
+    .print-head{display:block; border-bottom:2px solid #000; padding:0 0 8px; margin:0 0 10px; color:#000;}
+    .print-head h1{margin:0 0 2px; font-size:15pt;}
+    .print-head .ph-meta{font-size:9pt; margin:0 0 10px;}
+    .print-head .ph-lines{display:flex; flex-wrap:wrap; gap:6px 22px; font-size:10pt;}
+    .print-head .ph-lines span{flex:1 1 40%; white-space:nowrap;}
+    label.chk input{display:none;}
+    label.chk::before{content:"\2610"; display:inline-block; width:1.5em; text-indent:0; font-size:1.05em;}
+    label.chk.is-on::before{content:"\2611";}
+    label.chk.is-on{font-weight:700;}
+    .f-in, select.f-in{border:1px solid #999; -webkit-appearance:none; appearance:none; background:#fff; font-size:9.5pt; padding:3px 8px; min-width:60px;}
+    .f-in::placeholder{color:transparent; -webkit-text-fill-color:transparent;}
+    textarea.f-in{display:none;}
+    .print-val{display:block; flex:1 1 100%; white-space:pre-wrap; border:1px solid #999; border-radius:8px; padding:4px 8px; min-height:2.6em; font-weight:400;}
+    a{color:inherit; text-decoration:none;}
   }
 </style>
 </head>
@@ -96,6 +132,7 @@
 </header>
 
 <main>
+  <div class="print-head" id="printHead"></div>
 
   <!-- ==================== INDICAZIONI E CONTROINDICAZIONI ==================== -->
   <section id="indicazioni" class="section active">
@@ -209,8 +246,9 @@
           <h3 class="sub-h" style="margin-top:0">3 · Indicazione al trattamento</h3>
           <p class="note" style="margin-top:0">Chiedi i sintomi e i dati del paziente e compilali nella <a href="#coEval" id="cGoEval"><b>Valutazione guidata</b></a> più sotto (gradi 1–4, gravidanza, età, pregressa ischemia). L'esito compare anche qui.</p>
           <div id="cIndic" class="calc-out sev-none">Nessun sintomo o dato inserito nella valutazione guidata.</div>
-          <label class="fld">Note libere <textarea id="cNote" class="f-in" rows="2" placeholder="es. ora inizio O₂, terapia in corso, trasporto"></textarea></label>
+          <label class="fld">Note libere <textarea id="cNote" class="f-in" rows="2" placeholder="es. ora inizio O₂, terapia in corso, trasporto"></textarea><span class="print-val"></span></label>
           <div class="btn-row">
+            <button type="button" class="print-btn" data-print="callCard,coEval" data-title="Scheda prima chiamata · intossicazione da CO">Stampa scheda</button>
             <button type="button" id="cCopy" class="reset-btn">Copia riepilogo</button>
             <button type="button" id="cReset" class="reset-btn">Azzera scheda</button>
             <span id="cCopied" class="note" style="margin:0"></span>
@@ -314,7 +352,10 @@
           <label class="chk"><input type="checkbox" class="co-chk" data-g="4"> Flittene</label>
         </div>
         <div id="coOut" class="calc-out sev-none">Inserisci la COHb o seleziona i sintomi per vedere la valutazione.</div>
-        <button type="button" id="coReset" class="reset-btn">Azzera</button>
+        <div class="btn-row">
+          <button type="button" class="print-btn" data-print="coEval" data-title="Valutazione del paziente intossicato da CO">Stampa scheda</button>
+          <button type="button" id="coReset" class="reset-btn">Azzera</button>
+        </div>
         <p class="note"><b>Triade diagnostica</b> (certezza dell'intossicazione): fonte di esposizione + sintomi compatibili + COHb elevata (&gt;5% nei non fumatori, &gt;10% nei fumatori).</p>
         <p class="note warn">La COHb da sola <b>non</b> predice la gravità clinica: nel paziente sintomatico sono i <b>sintomi neurologici e cardiaci</b> e l'acidosi a guidare l'indicazione, anche con COHb bassa.</p>
         <p class="note warn">In presenza di <b>sopraslivellamento ST</b>: passaggio in emodinamica obbligatorio anche con COHb elevato, per riaprire la coronaria e massimizzare la terapia — l'intossicazione da CO non sostituisce la gestione della sindrome coronarica acuta concomitante.</p>
@@ -327,7 +368,7 @@
   <!-- ==================== ESAME CLINICO — MDD/AGE ==================== -->
   <section id="esame-mdd" class="section">
 
-    <div class="card open">
+    <div class="card open" id="mddCard">
       <div class="card-head"><h2>Malattia da decompressione / AGE — checklist interattiva</h2><span class="chevron">▾</span></div>
       <div class="card-body"><div class="card-body-inner">
         <p class="note">Seleziona tutti i segni/sintomi presenti, organizzati per apparato. La gravità di ciascun sintomo non è indicata in etichetta: è l'algoritmo a calcolarla e a determinare la severità complessiva, la tabella di trattamento e le tempistiche.</p>
@@ -376,7 +417,7 @@
       </div></div>
     </div>
 
-    <div class="card open">
+    <div class="card open" id="diveCard">
       <div class="card-head"><h2>Anamnesi subacquea mirata e probabilità pre-test di MDD</h2><span class="chevron">▾</span></div>
       <div class="card-body"><div class="card-body-inner">
         <p class="note">Profilo dell'immersione (profondità, durata, tempi di risalita — dati del computer subacqueo se disponibile), tempo trascorso dalla comparsa dei sintomi alla presentazione in PS, comorbidità cardiopolmonari e pregressi traumi muscoloscheletrici (diagnosi differenziale con dolore MDD-simile).</p>
@@ -412,6 +453,9 @@
 
         <div id="diveOut" class="calc-out sev-none">Seleziona i fattori presenti (anche zero, se assenti) e indica la chiarezza del quadro sintomatologico.</div>
 
+        <div class="btn-row print-row">
+          <button type="button" class="print-btn" data-print="mddCard,diveCard" data-title="Esame obiettivo MDD/AGE · anamnesi subacquea">Stampa scheda</button>
+        </div>
         <p class="source">Fonti: DAN — Decompression Illness Risk Factors; Sadowski A et al. Risk factors of decompression sickness in scuba diving, systematic review, J Educ Health Sport 2020 (dati OR per disidratazione, immersioni ripetitive, violazione del profilo).</p>
       </div></div>
     </div>
@@ -1062,6 +1106,48 @@ function computeDive(){
 }
 document.querySelectorAll('.dive-chk').forEach(function(c){ c.addEventListener('change', computeDive); });
 document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r.addEventListener('change', computeDive); });
+
+// ---------- Stampa delle schede compilate ----------
+(function(){
+  var head = document.getElementById('printHead'), fromButton = false;
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function prepare(ids, title){
+    document.body.classList.remove('printing');
+    document.querySelectorAll('.print-target').forEach(function(e){ e.classList.remove('print-target'); });
+    document.querySelectorAll('.print-sec').forEach(function(e){ e.classList.remove('print-sec'); });
+    if(ids){
+      document.body.classList.add('printing');
+      ids.forEach(function(id){
+        var c = document.getElementById(id); if(!c) return;
+        c.classList.add('print-target');
+        c.closest('.section').classList.add('print-sec');
+      });
+    } else {
+      var tab = document.querySelector('.tab.active');
+      title = tab ? tab.firstChild.textContent.trim() : '';
+    }
+    document.querySelectorAll('label.chk').forEach(function(l){
+      var i = l.querySelector('input'); l.classList.toggle('is-on', !!(i && i.checked));
+    });
+    document.querySelectorAll('textarea.f-in').forEach(function(t){
+      var v = t.parentNode.querySelector('.print-val'); if(v) v.textContent = t.value;
+    });
+    var now = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    head.innerHTML = '<h1>Camera Iperbarica · ' + esc(title) + '</h1>' +
+      '<p class="ph-meta">Stampata il ' + p(now.getDate()) + '/' + p(now.getMonth() + 1) + '/' + now.getFullYear() + ' alle ' + p(now.getHours()) + ':' + p(now.getMinutes()) + ' · Supporto alla decisione: non sostituisce il giudizio clinico né il parere del centro iperbarico.</p>' +
+      '<div class="ph-lines"><span>Paziente: ______________________</span><span>Data di nascita: ____________</span><span>Medico: ______________________</span><span>Firma: ______________________</span></div>';
+  }
+  document.querySelectorAll('.print-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      prepare(b.dataset.print.split(','), b.dataset.title);
+      fromButton = true;
+      window.print();
+    });
+  });
+  // Stampa dal menu del browser (Cmd/Ctrl+P, Condividi > Stampa su iPhone): stampa la scheda aperta
+  window.addEventListener('beforeprint', function(){ if(!fromButton) prepare(null); });
+  window.addEventListener('afterprint', function(){ fromButton = false; });
+})();
 </script>
 
 </body>
