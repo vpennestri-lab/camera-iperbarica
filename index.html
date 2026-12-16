@@ -274,7 +274,7 @@
           <label class="fld">Note libere <textarea id="cNote" class="f-in" rows="2" placeholder="es. ora inizio O₂, terapia in corso, trasporto"></textarea><span class="print-val"></span></label>
           <div class="btn-row">
             <button type="button" class="print-btn" data-print="callCard,coEval" data-title="Scheda prima chiamata · intossicazione da CO">Stampa scheda</button>
-            <button type="button" class="reset-btn save-btn" data-cards="callCard,coEval" data-slug="prima-chiamata-CO" data-title="Scheda prima chiamata · intossicazione da CO" data-res="cIndic" data-note="cNote" data-cohb="cHb">Salva nell'archivio</button>
+            <button type="button" class="reset-btn save-btn" data-cards="callCard,coEval" data-slug="prima-chiamata-CO" data-title="Scheda prima chiamata · intossicazione da CO" data-res="coOut" data-note="cNote" data-cohb="cHb">Salva nell'archivio</button>
             <button type="button" id="cCopy" class="reset-btn">Copia riepilogo</button>
             <button type="button" id="cReset" class="reset-btn">Azzera scheda</button>
             <span id="cCopied" class="note" style="margin:0"></span>
@@ -1166,7 +1166,9 @@ document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r
   function ptName(){ return (el('ptCognome').value.trim() + ' ' + el('ptNome').value.trim()).trim(); }
   function ptDob(){ var v = el('ptNascita').value; return v ? v.split('-').reverse().join('/') : ''; }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function syncIndic(){ var ci = el('cIndic'), co = el('coOut'); if(ci && co){ ci.className = co.className; ci.innerHTML = co.innerHTML; } }
   function prepare(ids, title){
+    syncIndic();
     document.body.classList.remove('printing');
     document.querySelectorAll('.print-target').forEach(function(e){ e.classList.remove('print-target'); });
     document.querySelectorAll('.print-sec').forEach(function(e){ e.classList.remove('print-sec'); });
@@ -1202,7 +1204,7 @@ document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r
   // Stampa dal menu del browser (Cmd/Ctrl+P, Condividi > Stampa su iPhone): stampa la scheda aperta
   window.addEventListener('beforeprint', function(){ if(!fromButton) prepare(null); });
   window.addEventListener('afterprint', function(){ fromButton = false; });
-  window.ptName = ptName; window.ptDob = ptDob; window.escHtml = esc;
+  window.syncIndic = syncIndic; window.ptName = ptName; window.ptDob = ptDob; window.escHtml = esc;
 })();
 
 // ---------- Archivio casi: foglio Google privato via Apps Script ----------
@@ -1287,6 +1289,7 @@ document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r
         msg.className = 'save-msg err'; msg.textContent = 'Inserisci almeno il cognome del paziente (in alto).';
         el('ptCognome').focus(); return;
       }
+      window.syncIndic();
       var now = new Date(), when = stamp(now), cards = b.dataset.cards.split(','), data = collect(cards), res = el(b.dataset.res);
       if(!currentId) currentId = 'C-' + now.getFullYear() + p2(now.getMonth() + 1) + p2(now.getDate()) + '-' + p2(now.getHours()) + p2(now.getMinutes()) + p2(now.getSeconds());
       var note = b.dataset.note ? el(b.dataset.note).value.trim() : '', cohb = b.dataset.cohb ? el(b.dataset.cohb).value : '';
