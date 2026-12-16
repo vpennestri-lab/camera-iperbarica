@@ -77,11 +77,19 @@
   .print-btn:active{background:#073a56;}
   .print-row{margin-top:12px;}
   .print-head, .print-val{display:none;}
+  #ptBar{display:none; border-left:4px solid var(--coral);}
+  body[data-tab="esame-co"] #ptBar, body[data-tab="esame-mdd"] #ptBar{display:block;}
+  .pt-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:4px 12px;}
+  .pt-grid .f-in{width:100%;}
+  .save-msg{font-size:.8rem; font-weight:600; color:var(--ok);}
+  .save-msg.err{color:#b91c1c;}
+  .reset-btn.danger{color:#b91c1c; -webkit-text-fill-color:#b91c1c; border-color:#f3b3ac;}
+
   @media print{
     @page{margin:12mm;}
     *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
     html, body{background:#fff !important; color:#000;}
-    header, footer, button, .btn-row, .print-row, .chevron, #cCopied{display:none !important;}
+    header, footer, button, .btn-row, .print-row, .chevron, #cCopied, #ptBar, #archivio{display:none !important;}
     main{max-width:none; padding:0;}
     .card-body{max-height:none !important; overflow:visible;}
     .card{page-break-inside:avoid;}
@@ -128,11 +136,28 @@
     <div class="tab" data-target="strumentali">Esami pre-OTI<span class="sub">workup strumentale</span></div>
     <div class="tab" data-target="tabelle">Tabelle terapeutiche<span class="sub">US Navy · protocolli</span></div>
     <div class="tab" data-target="documenti">Documenti<span class="sub">file da consultare e stampare</span></div>
+    <div class="tab" data-target="archivio">Archivio casi<span class="sub">foglio Google privato</span></div>
   </div>
 </header>
 
 <main>
   <div class="print-head" id="printHead"></div>
+
+  <div class="card open" id="ptBar">
+    <div class="card-head"><h2>Paziente in esame</h2><span class="chevron">▾</span></div>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="pt-grid">
+        <label class="fld">Cognome <input type="text" id="ptCognome" class="f-in" autocomplete="off" autocapitalize="words"></label>
+        <label class="fld">Nome <input type="text" id="ptNome" class="f-in" autocomplete="off" autocapitalize="words"></label>
+        <label class="fld">Data di nascita <input type="date" id="ptNascita" class="f-in"></label>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="ptNew" class="reset-btn">Nuovo paziente</button>
+        <span id="ptState" class="note" style="margin:0"></span>
+      </div>
+      <p class="note">I dati compaiono nella scheda stampata. Con "Salva nell'archivio" il caso va nel tuo foglio Google privato, con il PDF della scheda (scheda "Archivio casi").</p>
+    </div></div>
+  </div>
 
   <!-- ==================== INDICAZIONI E CONTROINDICAZIONI ==================== -->
   <section id="indicazioni" class="section active">
@@ -197,7 +222,7 @@
     <div class="card open" id="callCard">
       <div class="card-head"><h2>Scheda prima chiamata — da seguire al telefono</h2><span class="chevron">▾</span></div>
       <div class="card-body"><div class="card-body-inner">
-        <p class="note">Traccia per la prima telefonata dal Pronto Soccorso/118 al centro iperbarico: ricostruisce la dinamica, stima la probabilità di intossicazione vera e porta all'indicazione. Le risposte restano solo su questo dispositivo e si azzerano chiudendo la pagina.</p>
+        <p class="note">Traccia per la prima telefonata dal Pronto Soccorso/118 al centro iperbarico: ricostruisce la dinamica, stima la probabilità di intossicazione vera e porta all'indicazione. Le risposte restano su questo dispositivo e si azzerano chiudendo la pagina, a meno che tu non salvi la scheda nell'archivio.</p>
 
         <div class="chk-group">
           <h3 class="sub-h" style="margin-top:0">1 · Dinamica dell'esposizione</h3>
@@ -249,6 +274,7 @@
           <label class="fld">Note libere <textarea id="cNote" class="f-in" rows="2" placeholder="es. ora inizio O₂, terapia in corso, trasporto"></textarea><span class="print-val"></span></label>
           <div class="btn-row">
             <button type="button" class="print-btn" data-print="callCard,coEval" data-title="Scheda prima chiamata · intossicazione da CO">Stampa scheda</button>
+            <button type="button" class="reset-btn save-btn" data-cards="callCard,coEval" data-slug="prima-chiamata-CO" data-title="Scheda prima chiamata · intossicazione da CO" data-res="cIndic" data-note="cNote" data-cohb="cHb">Salva nell'archivio</button>
             <button type="button" id="cCopy" class="reset-btn">Copia riepilogo</button>
             <button type="button" id="cReset" class="reset-btn">Azzera scheda</button>
             <span id="cCopied" class="note" style="margin:0"></span>
@@ -354,6 +380,7 @@
         <div id="coOut" class="calc-out sev-none">Inserisci la COHb o seleziona i sintomi per vedere la valutazione.</div>
         <div class="btn-row">
           <button type="button" class="print-btn" data-print="coEval" data-title="Valutazione del paziente intossicato da CO">Stampa scheda</button>
+          <button type="button" class="reset-btn save-btn" data-cards="coEval" data-slug="valutazione-CO" data-title="Valutazione del paziente intossicato da CO" data-res="coOut" data-cohb="coHb">Salva nell'archivio</button>
           <button type="button" id="coReset" class="reset-btn">Azzera</button>
         </div>
         <p class="note"><b>Triade diagnostica</b> (certezza dell'intossicazione): fonte di esposizione + sintomi compatibili + COHb elevata (&gt;5% nei non fumatori, &gt;10% nei fumatori).</p>
@@ -455,6 +482,7 @@
 
         <div class="btn-row print-row">
           <button type="button" class="print-btn" data-print="mddCard,diveCard" data-title="Esame obiettivo MDD/AGE · anamnesi subacquea">Stampa scheda</button>
+          <button type="button" class="reset-btn save-btn" data-cards="mddCard,diveCard" data-slug="MDD-AGE" data-title="Esame obiettivo MDD/AGE · anamnesi subacquea" data-res="dcsOut">Salva nell'archivio</button>
         </div>
         <p class="source">Fonti: DAN — Decompression Illness Risk Factors; Sadowski A et al. Risk factors of decompression sickness in scuba diving, systematic review, J Educ Health Sport 2020 (dati OR per disidratazione, immersioni ripetitive, violazione del profilo).</p>
       </div></div>
@@ -817,6 +845,30 @@
 
   </section>
 
+  <!-- ==================== ARCHIVIO CASI (foglio Google privato) ==================== -->
+  <section id="archivio" class="section">
+    <div class="card open">
+      <div class="card-head"><h2>Archivio casi clinici</h2><span class="chevron">▾</span></div>
+      <div class="card-body"><div class="card-body-inner">
+        <p class="note">Con "Salva nell'archivio" ogni scheda compilata viene scritta come riga nel tuo foglio Google privato e salvata come PDF nella cartella Drive collegata. L'archivio si consulta da Google Drive: questa pagina non legge né mostra i casi salvati.</p>
+        <p id="arcLinkBox" class="note"></p>
+        <div class="chk-group">
+          <h3 class="sub-h" style="margin-top:0">Collegamento (una volta per dispositivo)</h3>
+          <label class="fld">Indirizzo dello script (app web) <input type="url" id="arcUrl" class="f-in" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="fld">Codice segreto <input type="password" id="arcCode" class="f-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <div class="btn-row">
+            <button type="button" id="arcSave" class="reset-btn">Salva collegamento</button>
+            <button type="button" id="arcTest" class="reset-btn">Prova collegamento</button>
+            <button type="button" id="arcForget" class="reset-btn danger">Scollega questo dispositivo</button>
+          </div>
+          <p id="arcMsg" class="save-msg"></p>
+          <p class="note">Indirizzo e codice restano solo nel browser di questo dispositivo. Le istruzioni per creare lo script sono nel file ISTRUZIONI-ARCHIVIO.md del repository.</p>
+        </div>
+        <p class="note warn">Il foglio contiene dati personali e sanitari: non condividere la cartella né il codice, e proteggi il dispositivo con codice di blocco.</p>
+      </div></div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -830,6 +882,7 @@ document.querySelectorAll('.tab').forEach(function(tab){
     document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
     tab.classList.add('active');
     document.getElementById(tab.dataset.target).classList.add('active');
+    document.body.dataset.tab = tab.dataset.target;
   });
 });
 document.querySelectorAll('.card-head').forEach(function(head){
@@ -1110,6 +1163,8 @@ document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r
 // ---------- Stampa delle schede compilate ----------
 (function(){
   var head = document.getElementById('printHead'), fromButton = false;
+  function ptName(){ return (el('ptCognome').value.trim() + ' ' + el('ptNome').value.trim()).trim(); }
+  function ptDob(){ var v = el('ptNascita').value; return v ? v.split('-').reverse().join('/') : ''; }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function prepare(ids, title){
     document.body.classList.remove('printing');
@@ -1135,7 +1190,7 @@ document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r
     var now = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
     head.innerHTML = '<h1>Camera Iperbarica · ' + esc(title) + '</h1>' +
       '<p class="ph-meta">Stampata il ' + p(now.getDate()) + '/' + p(now.getMonth() + 1) + '/' + now.getFullYear() + ' alle ' + p(now.getHours()) + ':' + p(now.getMinutes()) + ' · Supporto alla decisione: non sostituisce il giudizio clinico né il parere del centro iperbarico.</p>' +
-      '<div class="ph-lines"><span>Paziente: ______________________</span><span>Data di nascita: ____________</span><span>Medico: ______________________</span><span>Firma: ______________________</span></div>';
+      '<div class="ph-lines"><span>Paziente: ' + (ptName() ? '<b>' + esc(ptName()) + '</b>' : '______________________') + '</span><span>Data di nascita: ' + (ptDob() ? '<b>' + esc(ptDob()) + '</b>' : '____________') + '</span><span>Medico: ______________________</span><span>Firma: ______________________</span></div>';
   }
   document.querySelectorAll('.print-btn').forEach(function(b){
     b.addEventListener('click', function(){
@@ -1147,6 +1202,146 @@ document.querySelectorAll('input[name="symptomClarity"]').forEach(function(r){ r
   // Stampa dal menu del browser (Cmd/Ctrl+P, Condividi > Stampa su iPhone): stampa la scheda aperta
   window.addEventListener('beforeprint', function(){ if(!fromButton) prepare(null); });
   window.addEventListener('afterprint', function(){ fromButton = false; });
+  window.ptName = ptName; window.ptDob = ptDob; window.escHtml = esc;
+})();
+
+// ---------- Archivio casi: foglio Google privato via Apps Script ----------
+(function(){
+  var KEY = 'iperbarica-archivio-collegamento', currentId = null, SECS = ['esame-co', 'esame-mdd'], E = window.escHtml;
+  function cfg(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function setCfg(o){ try { if(o) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); return true; } catch(e){ return false; } }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function stamp(d){ return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function age(dob){
+    if(!dob) return '';
+    var b = new Date(dob + 'T00:00:00'), n = new Date(), a = n.getFullYear() - b.getFullYear();
+    if(n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
+    return a >= 0 ? a : '';
+  }
+  function fields(sec){ return Array.prototype.slice.call(document.querySelectorAll('#' + sec + ' input, #' + sec + ' select, #' + sec + ' textarea')); }
+  function fire(f){ ['input', 'change'].forEach(function(t){ f.dispatchEvent(new Event(t, {bubbles:true})); }); }
+  function clearSec(sec){
+    fields(sec).forEach(function(f){ if(f.type === 'checkbox' || f.type === 'radio') f.checked = false; else f.value = ''; });
+    fields(sec).forEach(fire);
+  }
+  function state(t, err){ var s = el('ptState'); s.textContent = t; s.className = 'save-msg' + (err ? ' err' : ''); }
+  function txt(n){ return (n.innerText || n.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function fieldLabel(f){ var l = f.closest('label'); if(!l) return ''; var c = l.cloneNode(true); c.querySelectorAll('input,select,textarea,.print-val').forEach(function(x){ x.remove(); }); return txt(c); }
+  function fieldVal(f){ return f.tagName === 'SELECT' ? (f.value ? f.options[f.selectedIndex].text : '') : f.value.trim(); }
+
+  // Riepilogo leggibile (per il foglio) e HTML semplice (per il PDF) delle schede indicate
+  function collect(cards){
+    var lines = [], html = '';
+    cards.forEach(function(id){
+      var card = el(id); if(!card) return;
+      html += '<h2>' + E(txt(card.querySelector('.card-head h2'))) + '</h2>';
+      card.querySelectorAll('.chk-group, .calc-out').forEach(function(g){
+        if(g.classList.contains('calc-out')){
+          if(g.closest('.chk-group')) return;
+          html += '<div class="out">' + E(g.innerText || '').replace(/\n+/g, '<br>') + '</div>'; return;
+        }
+        var h = g.querySelector('h3'); html += '<h3>' + E(h ? txt(h) : '') + '</h3><table>';
+        g.querySelectorAll('input, select, textarea').forEach(function(f){
+          var lab = f.type === 'checkbox' || f.type === 'radio' ? txt(f.closest('label')) : fieldLabel(f), v;
+          if(f.type === 'checkbox' || f.type === 'radio'){
+            html += '<tr><td class="box">' + (f.checked ? '☑' : '☐') + '</td><td' + (f.checked ? ' class="on"' : '') + '>' + E(lab) + '</td></tr>';
+            if(f.checked) lines.push(lab);
+          } else {
+            v = fieldVal(f);
+            html += '<tr><td class="box"></td><td>' + E(lab) + ': <b>' + (v ? E(v).replace(/\n/g, '<br>') : '—') + '</b></td></tr>';
+            if(v && f.tagName !== 'TEXTAREA' && !/^COHb/.test(lab)) lines.push(lab + ': ' + v);
+          }
+        });
+        html += '</table>';
+        var o = g.querySelector('.calc-out');
+        if(o) html += '<div class="out">' + E(o.innerText || '').replace(/\n+/g, '<br>') + '</div>';
+      });
+    });
+    return {riepilogo: lines.join('; '), html: html};
+  }
+  function pdfHtml(title, body, when){
+    var nome = window.ptName(), dob = window.ptDob();
+    return '<html><head><meta charset="utf-8"><style>' +
+      'body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#000}h1{font-size:15pt;margin:0 0 2px}' +
+      'h2{font-size:12pt;margin:14px 0 4px;border-bottom:1px solid #999}h3{font-size:10pt;margin:10px 0 2px}' +
+      'table{border-collapse:collapse;width:100%}td{padding:1px 4px;vertical-align:top}td.box{width:16px}td.on{font-weight:bold}' +
+      '.out{border:1px solid #999;padding:6px 8px;margin:6px 0}.meta{font-size:8.5pt;margin:0 0 6px}.pt td{padding:3px 4px;font-size:10.5pt}' +
+      '</style></head><body><h1>Camera Iperbarica · ' + E(title) + '</h1>' +
+      '<p class="meta">Salvata il ' + E(when) + ' · Supporto alla decisione: non sostituisce il giudizio clinico né il parere del centro iperbarico.</p>' +
+      '<table class="pt"><tr><td>Paziente: <b>' + E(nome) + '</b></td><td>Data di nascita: <b>' + E(dob || '—') + '</b></td></tr>' +
+      '<tr><td>Medico: ______________________</td><td>Firma: ______________________</td></tr></table>' + body + '</body></html>';
+  }
+  function post(payload){
+    var c = cfg();
+    if(!c.url || !c.code) return Promise.reject(new Error('Archivio non collegato: inserisci indirizzo e codice nella scheda "Archivio casi".'));
+    payload.codice = c.code;
+    return fetch(c.url, {method:'POST', body:JSON.stringify(payload), headers:{'Content-Type':'text/plain;charset=utf-8'}, redirect:'follow'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j || !j.ok) throw new Error((j && j.errore) || 'Risposta non valida dallo script.'); return j; });
+  }
+
+  document.querySelectorAll('.save-btn').forEach(function(b){
+    var msg = document.createElement('span'); msg.className = 'save-msg'; b.parentNode.appendChild(msg);
+    b.addEventListener('click', function(){
+      if(!el('ptCognome').value.trim()){
+        msg.className = 'save-msg err'; msg.textContent = 'Inserisci almeno il cognome del paziente (in alto).';
+        el('ptCognome').focus(); return;
+      }
+      var now = new Date(), when = stamp(now), cards = b.dataset.cards.split(','), data = collect(cards), res = el(b.dataset.res);
+      if(!currentId) currentId = 'C-' + now.getFullYear() + p2(now.getMonth() + 1) + p2(now.getDate()) + '-' + p2(now.getHours()) + p2(now.getMinutes()) + p2(now.getSeconds());
+      var note = b.dataset.note ? el(b.dataset.note).value.trim() : '', cohb = b.dataset.cohb ? el(b.dataset.cohb).value : '';
+      var caso = {
+        id: currentId, salvato: when, cognome: el('ptCognome').value.trim(), nome: el('ptNome').value.trim(),
+        nascita: window.ptDob(), eta: age(el('ptNascita').value), scheda: b.dataset.title,
+        esito: res ? (res.innerText || '').split('\n')[0] : '', cohb: cohb, riepilogo: data.riepilogo, note: note
+      };
+      var fname = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate()) + '_' + p2(now.getHours()) + p2(now.getMinutes()) + '_' +
+        (caso.cognome + '_' + caso.nome).replace(/[^A-Za-zÀ-ÿ0-9]+/g, '-').replace(/^-|-$/g, '') + '_' + b.dataset.slug + '.pdf';
+      b.disabled = true; msg.className = 'save-msg'; msg.textContent = 'Salvataggio in corso…';
+      post({azione:'salva', caso:caso, pdfNome:fname, pdfHtml:pdfHtml(b.dataset.title, data.html, when)})
+        .then(function(j){
+          msg.className = 'save-msg'; msg.textContent = (j.aggiornato ? 'Caso aggiornato' : 'Caso salvato') + ' nell\'archivio alle ' + when.slice(11) + '.';
+          state('Caso ' + currentId + ' in archivio: un nuovo salvataggio aggiorna la stessa riga.');
+        })
+        .catch(function(e){ msg.className = 'save-msg err'; msg.textContent = 'Non salvato: ' + e.message + ' Puoi comunque stampare la scheda.'; })
+        .then(function(){ b.disabled = false; });
+    });
+  });
+
+  el('ptNew').addEventListener('click', function(){
+    ['ptCognome', 'ptNome', 'ptNascita'].forEach(function(id){ el(id).value = ''; });
+    SECS.forEach(clearSec); currentId = null;
+    document.querySelectorAll('.save-btn ~ .save-msg').forEach(function(m){ m.textContent = ''; });
+    state('Scheda vuota per un nuovo paziente.');
+  });
+
+  function showCfg(){
+    var c = cfg(); el('arcUrl').value = c.url || ''; el('arcCode').value = c.code || '';
+    el('arcLinkBox').innerHTML = c.foglio ? 'Archivio collegato: <a href="' + E(c.foglio) + '" target="_blank" rel="noopener">apri il foglio dei casi</a>' + (c.cartella ? ' · <a href="' + E(c.cartella) + '" target="_blank" rel="noopener">cartella dei PDF</a>' : '') + '.' :
+      (c.url ? 'Collegamento salvato. Premi "Prova collegamento" per verificarlo.' : '<b>Archivio non ancora collegato su questo dispositivo.</b>');
+  }
+  function amsg(t, err){ var m = el('arcMsg'); m.textContent = t; m.className = 'save-msg' + (err ? ' err' : ''); }
+  function test(){
+    amsg('Verifica in corso…');
+    post({azione:'prova'}).then(function(j){
+      var c = cfg(); c.foglio = j.foglio || ''; c.cartella = j.cartella || ''; setCfg(c); showCfg();
+      amsg('Collegamento riuscito.');
+    }).catch(function(e){ amsg('Collegamento non riuscito: ' + e.message, true); });
+  }
+  el('arcSave').addEventListener('click', function(){
+    var u = el('arcUrl').value.trim(), k = el('arcCode').value.trim();
+    if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){ amsg('L\'indirizzo deve iniziare con https://script.google.com/', true); return; }
+    if(!k){ amsg('Inserisci il codice segreto.', true); return; }
+    if(!setCfg({url:u, code:k})){ amsg('Il browser non permette di salvare il collegamento.', true); return; }
+    showCfg(); test();
+  });
+  el('arcTest').addEventListener('click', test);
+  el('arcForget').addEventListener('click', function(){
+    if(this.dataset.confirm !== '1'){ this.dataset.confirm = '1'; this.textContent = 'Tocca di nuovo per scollegare'; return; }
+    this.dataset.confirm = ''; this.textContent = 'Scollega questo dispositivo';
+    setCfg(null); showCfg(); amsg('Dispositivo scollegato. I casi già salvati restano nel foglio Google.');
+  });
+  showCfg();
 })();
 </script>
 
